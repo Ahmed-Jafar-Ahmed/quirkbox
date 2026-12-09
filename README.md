@@ -32,10 +32,8 @@ Service workers need HTTPS, so host `dist/` once on any static host (GitHub Page
 
 Two GitHub Actions run Claude on this repo's issues:
 
-1. **Triage** (`claude-triage.yml`) runs on every new issue, plus a daily sweep. Claude reads the code, scopes the issue, and posts a comment with a verdict, a plan, a size estimate and risks. It labels the issue `triage:feasible`, `triage:needs-info` or `triage:not-feasible`. It can only read code and comment on or label issues.
+1. **Triage** (`claude-triage.yml`) runs once, when a new issue is opened. Claude reads the code, scopes the issue, and posts a comment with a verdict, a plan, a size estimate and risks. It labels the issue `triage:feasible`, `triage:needs-info` or `triage:not-feasible`. It can only read code and comment on or label issues.
 2. **Implement** (`claude-implement.yml`) runs only when **the repo owner** adds the `approved` label. Claude builds the change on a `claude/…` branch, runs `npm test` and `npm run build`, and opens a pull request. It never merges. `ci.yml` runs the tests on the PR, and merging to `main` deploys it.
-
-To re-triage an issue after it gets more details, remove its `triage:*` label; the daily sweep picks it up again. You can also run the sweep from the Actions tab.
 
 Setup: install the Claude GitHub app on the repo, and add either an `ANTHROPIC_API_KEY` or a `CLAUDE_CODE_OAUTH_TOKEN` repository secret.
 
