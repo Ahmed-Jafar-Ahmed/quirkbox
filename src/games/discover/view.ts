@@ -567,10 +567,13 @@ export function mountDiscover(root: HTMLElement, L: Level, host: GameHost): Game
       if (won) return;
       anim = null;
       queue.length = 0;
-      if (cur !== L.start) history.push(cur);
+      // a reset starts a fresh run: moves and undo history do not carry over
+      history = [];
+      moves = 0;
       cur = L.start;
       hintDir = -1;
       sfx.undo();
+      host.status('Moves 0');
     },
     hint() {
       if (won) return null;
